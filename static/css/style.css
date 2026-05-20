@@ -1,0 +1,703 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font-mc: 'VT323', monospace;
+  --font-title: 'Press Start 2P', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-mc);
+  font-size: 20px;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+body::-webkit-scrollbar { width: 8px; }
+body::-webkit-scrollbar-track { background: #1a1a1a; }
+body::-webkit-scrollbar-thumb { background: #5B8A3C; border: 2px solid #000; }
+
+h1, h2, p { margin: 0; }
+a { text-decoration: none; color: inherit; transition: 0.2s; }
+ul { list-style: none; margin: 0; padding: 0; }
+img { object-fit: contain; }
+
+/* =====================
+   HEADER / NAV
+   ===================== */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(0,0,0,0.85);
+  border-bottom: 4px solid #555;
+  padding: 8px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.main-list { display: flex; gap: 8px; }
+
+.list-item__link {
+  font-family: var(--font-mc);
+  font-size: 18px;
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+  padding: 8px 18px;
+  background: rgba(139,90,43,0.5);
+  border-top:    2px solid #aaa;
+  border-left:   2px solid #aaa;
+  border-bottom: 3px solid #333;
+  border-right:  3px solid #333;
+  letter-spacing: 1px;
+  transition: background 0.15s, color 0.15s;
+}
+.list-item__link:hover {
+  background: rgba(200,160,60,0.7);
+  color: #FFD700;
+}
+
+.main { padding-top: 60px; }
+
+/* ==============================
+   SHARED PIXEL ANIMATIONS
+   ============================== */
+
+/* Floating blocks */
+@keyframes floatBlock {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-18px) rotate(5deg); }
+}
+
+/* Spin */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Pulse glow */
+@keyframes pulseGlow {
+  0%,100% { box-shadow: 0 0 0 0 rgba(255,215,0,0); }
+  50%      { box-shadow: 0 0 16px 6px rgba(255,215,0,0.4); }
+}
+
+/* Title float */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* Cloud */
+@keyframes cloudMove {
+  from { transform: translateX(-250px); }
+  to   { transform: translateX(110vw); }
+}
+
+/* Falling leaves / snow / fire */
+@keyframes fallLeaf {
+  0%   { transform: translateY(-40px) rotate(0deg); opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+@keyframes fallSnow {
+  0%   { transform: translateY(-20px) translateX(0); opacity: 1; }
+  50%  { transform: translateY(50vh) translateX(20px); }
+  100% { transform: translateY(110vh) translateX(-10px); opacity: 0; }
+}
+@keyframes risefire {
+  0%   { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-80px) scale(0.3); opacity: 0; }
+}
+
+/* Bounce in */
+@keyframes bounceIn {
+  0%   { transform: scale(0.5) translateY(40px); opacity: 0; }
+  60%  { transform: scale(1.1) translateY(-8px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Slide in left */
+@keyframes slideLeft {
+  from { transform: translateX(-60px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+/* Slide in right */
+@keyframes slideRight {
+  from { transform: translateX(60px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* Fade up */
+@keyframes fadeUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Flicker (torch) */
+@keyframes flicker {
+  0%,100% { opacity: 1; transform: scaleY(1); }
+  25%      { opacity: 0.7; transform: scaleY(0.9) scaleX(1.1); }
+  50%      { opacity: 0.9; transform: scaleY(1.05) scaleX(0.95); }
+  75%      { opacity: 0.6; transform: scaleY(0.95) scaleX(1.05); }
+}
+
+/* Creeper blink */
+@keyframes creepBlink {
+  0%,88%,100% { opacity: 1; }
+  90%,97%     { opacity: 0; }
+}
+
+/* XP shimmer */
+@keyframes shimmer {
+  0%   { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
+
+/* ==============================
+   HOME — Plains Biome
+   ============================== */
+.home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 80px 10vw;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg,
+    #87CEEB 0%,  #87CEEB 54%,
+    #5B8A3C 54%, #5B8A3C 64%,
+    #3D5E1A 64%);
+}
+
+/* Sun */
+.home::before {
+  content: '☀️';
+  position: absolute;
+  top: 20px; right: 60px;
+  font-size: 52px;
+  animation: spin 20s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Decorative pixel trees */
+.home-trees {
+  position: absolute;
+  bottom: 35%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 30px;
+  pointer-events: none;
+  z-index: 1;
+}
+.home-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: floatBlock 4s ease-in-out infinite;
+}
+.home-tree:nth-child(2) { animation-delay: 1s; }
+.home-tree:nth-child(3) { animation-delay: 2s; }
+.tree-top {
+  width: 44px; height: 44px;
+  background: #2D8A1F;
+  border: 3px solid #1A5E10;
+}
+.tree-trunk {
+  width: 14px; height: 22px;
+  background: #6B3A2A;
+  border: 2px solid #4A2619;
+}
+
+/* Clouds */
+.home-cloud {
+  position: absolute;
+  top: 60px;
+  pointer-events: none;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.home-cloud-row {
+  display: flex;
+}
+.home-cloud-cell {
+  width: 16px; height: 16px;
+  background: #fff;
+  border: 2px solid #ddd;
+}
+.home-cloud:nth-child(1) { left: -160px; animation: cloudMove 18s linear infinite; }
+.home-cloud:nth-child(2) { left: -300px; top: 95px; animation: cloudMove 26s linear 4s infinite; }
+
+/* Falling leaves */
+.home-leaf {
+  position: absolute;
+  top: -30px;
+  font-size: 18px;
+  pointer-events: none;
+  z-index: 1;
+  animation: fallLeaf linear infinite;
+}
+
+.home__title {
+  font-family: var(--font-title);
+  font-size: clamp(20px, 5vw, 48px);
+  text-shadow: 4px 4px 0 #3D5E1A, 6px 6px 0 #000;
+  color: #fff;
+  letter-spacing: 3px;
+  text-align: center;
+  animation: float 3s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+
+.home__subtitle {
+  font-family: var(--font-mc);
+  font-size: clamp(18px, 3vw, 28px);
+  color: #FFD700;
+  text-shadow: 2px 2px 0 #000;
+  letter-spacing: 2px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  animation: bounceIn 0.8s ease 0.3s both;
+}
+
+/* Floating pixel blocks background */
+.home-block {
+  position: absolute;
+  width: 32px; height: 32px;
+  border: 3px solid rgba(0,0,0,0.3);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+  animation: floatBlock ease-in-out infinite;
+}
+
+/* ==============================
+   ABOUT — Desert Biome
+   ============================== */
+.about {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 80px 8vw;
+  gap: 30px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg,
+    #FF6B35 0%,  #FF6B35 50%,
+    #C2855A 50%, #C2855A 65%,
+    #8B5A2B 65%);
+}
+
+/* Desert sun */
+.about::before {
+  content: '🌵';
+  position: absolute;
+  bottom: 35%; right: 5%;
+  font-size: 70px;
+  pointer-events: none;
+  z-index: 1;
+  animation: floatBlock 5s ease-in-out infinite;
+}
+.about::after {
+  content: '🌵';
+  position: absolute;
+  bottom: 35%; right: 14%;
+  font-size: 44px;
+  pointer-events: none;
+  z-index: 1;
+  animation: floatBlock 6s ease-in-out 1s infinite;
+}
+
+/* Sand particles */
+.about-sand {
+  position: absolute;
+  width: 6px; height: 6px;
+  background: #FFD700;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  animation: fallLeaf linear infinite;
+}
+
+.about__title {
+  font-family: var(--font-title);
+  font-size: clamp(14px, 3vw, 26px);
+  color: #FFD700;
+  text-shadow: 3px 3px 0 #000;
+  letter-spacing: 2px;
+  padding: 12px 20px;
+  border-top:    4px solid rgba(255,255,255,0.4);
+  border-left:   4px solid rgba(255,255,255,0.4);
+  border-bottom: 4px solid rgba(0,0,0,0.4);
+  border-right:  4px solid rgba(0,0,0,0.4);
+  width: fit-content;
+  animation: slideLeft 0.7s ease both;
+  animation-play-state: paused;
+}
+.about.visible .about__title { animation-play-state: running; }
+
+.info-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.info-block__text {
+  width: 55%;
+  min-width: 260px;
+  font-family: var(--font-mc);
+  font-size: 20px;
+  line-height: 1.7;
+  color: #fff;
+  text-shadow: 1px 1px 0 #000;
+  background:
+    repeating-linear-gradient(0deg,  rgba(0,0,0,0.07) 0px, rgba(0,0,0,0.07) 4px, transparent 4px, transparent 8px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 4px, transparent 4px, transparent 8px),
+    #6B3A2A;
+  border: 3px solid #4A2619;
+  padding: 20px 24px;
+  position: relative;
+  z-index: 2;
+  animation: slideLeft 0.8s ease 0.2s both;
+  animation-play-state: paused;
+}
+.about.visible .info-block__text { animation-play-state: running; }
+
+.info-block__img {
+  border: 4px solid #FFD700;
+  filter: drop-shadow(4px 4px 0 #000);
+  position: relative;
+  z-index: 2;
+  animation: slideRight 0.8s ease 0.4s both, pulseGlow 3s ease-in-out 1s infinite;
+  animation-play-state: paused, paused;
+}
+.about.visible .info-block__img {
+  animation-play-state: running, running;
+}
+
+/* ==============================
+   SKILLS — Tundra / Snow Biome
+   ============================== */
+.skills {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 80px 8vw;
+  gap: 40px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg,
+    #4A90D9 0%,  #4A90D9 50%,
+    #E8E8E8 50%, #E8E8E8 65%,
+    #B0B0B0 65%);
+}
+
+/* Falling snowflakes */
+.skills-snow {
+  position: absolute;
+  top: -20px;
+  color: #fff;
+  font-size: 14px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.9;
+  animation: fallSnow linear infinite;
+}
+
+/* Pixel igloo */
+.skills::after {
+  content: '🏔️';
+  position: absolute;
+  bottom: 34%; right: 4%;
+  font-size: 80px;
+  pointer-events: none;
+  z-index: 1;
+  animation: floatBlock 7s ease-in-out infinite;
+}
+
+.skills__title {
+  font-family: var(--font-title);
+  font-size: clamp(14px, 3vw, 22px);
+  color: #E0E0FF;
+  text-shadow: 3px 3px 0 #000;
+  letter-spacing: 2px;
+  padding: 12px 20px;
+  border-top:    4px solid rgba(255,255,255,0.4);
+  border-left:   4px solid rgba(255,255,255,0.4);
+  border-bottom: 4px solid rgba(0,0,0,0.4);
+  border-right:  4px solid rgba(0,0,0,0.4);
+  width: fit-content;
+  animation: bounceIn 0.7s ease both;
+  animation-play-state: paused;
+}
+.skills.visible .skills__title { animation-play-state: running; }
+
+.skills-list {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0,0,0,0.45);
+  border-top:    3px solid rgba(255,255,255,0.35);
+  border-left:   3px solid rgba(255,255,255,0.35);
+  border-bottom: 4px solid rgba(0,0,0,0.6);
+  border-right:  4px solid rgba(0,0,0,0.6);
+  padding: 20px;
+  width: 180px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  animation: bounceIn 0.6s ease both;
+  animation-play-state: paused;
+  transition: transform 0.15s, background 0.15s, box-shadow 0.2s;
+}
+.skill:hover {
+  transform: scale(1.1) translateY(-8px);
+  background: rgba(0,0,0,0.65);
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+.skills.visible .skill { animation-play-state: running; opacity: 1; }
+.skills.visible .skill:nth-child(1) { animation-delay: 0.1s; }
+.skills.visible .skill:nth-child(2) { animation-delay: 0.2s; }
+.skills.visible .skill:nth-child(3) { animation-delay: 0.3s; }
+.skills.visible .skill:nth-child(4) { animation-delay: 0.4s; }
+
+.skill__img {
+  filter: drop-shadow(3px 3px 0 #000);
+  transition: transform 0.2s;
+}
+.skill:hover .skill__img { transform: rotate(-10deg) scale(1.1); }
+
+.skill__info {
+  font-family: var(--font-mc);
+  font-size: 16px;
+  color: #ddd;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.skill__button {
+  font-family: var(--font-mc);
+  font-size: 16px;
+  color: #fff;
+  background: #5D8A3C;
+  border: none;
+  border-top:    2px solid #8DC26B;
+  border-left:   2px solid #8DC26B;
+  border-bottom: 4px solid #2D5A1C;
+  border-right:  4px solid #2D5A1C;
+  padding: 8px 16px;
+  cursor: pointer;
+  text-shadow: 1px 1px 0 #000;
+  letter-spacing: 1px;
+  transition: transform 0.1s, background 0.15s;
+}
+.skill__button:hover { background: #6DA04A; }
+.skill__button:active {
+  transform: scale(0.97);
+  border-bottom: 2px solid #2D5A1C;
+  border-right:  2px solid #2D5A1C;
+}
+
+/* ==============================
+   PROJECT
+   ============================== */
+.project {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  animation: fadeUp 0.4s ease;
+}
+.project__img {
+  border: 4px solid #7B2FBE;
+  filter: drop-shadow(4px 4px 0 #000);
+  max-width: 100%;
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+.project__link {
+  font-family: var(--font-mc);
+  font-size: 20px;
+  color: #FFD700;
+  text-shadow: 2px 2px 0 #000;
+  background: #7B2FBE;
+  border-top:    2px solid #9B4FDE;
+  border-left:   2px solid #9B4FDE;
+  border-bottom: 4px solid #4A1080;
+  border-right:  4px solid #4A1080;
+  padding: 10px 24px;
+  letter-spacing: 1px;
+  transition: background 0.15s, transform 0.1s;
+}
+.project__link:hover { background: #9B4FDE; transform: scale(1.04); }
+
+/* ==============================
+   FEEDBACK — Forest / Night Biome
+   ============================== */
+.feedback {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 80px 8vw;
+  gap: 30px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg,
+    #1A2E1C 0%,  #1A2E1C 50%,
+    #0D1F0E 50%, #0D1F0E 65%,
+    #061008 65%);
+}
+
+/* Stars in night sky */
+.feedback-star {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: #fff;
+  pointer-events: none;
+  z-index: 1;
+  animation: creepBlink ease-in-out infinite;
+}
+
+/* Torches */
+.feedback-torch {
+  position: absolute;
+  bottom: 35%;
+  font-size: 32px;
+  pointer-events: none;
+  z-index: 2;
+  animation: flicker 0.4s ease-in-out infinite;
+}
+.feedback-torch:nth-child(1) { left:  6%; }
+.feedback-torch:nth-child(2) { right: 6%; animation-delay: 0.15s; }
+
+/* Fireflies */
+.feedback-firefly {
+  position: absolute;
+  width: 6px; height: 6px;
+  background: #ADFF2F;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  animation: floatBlock ease-in-out infinite;
+  box-shadow: 0 0 8px 3px rgba(173,255,47,0.7);
+}
+
+.feedback__title {
+  font-family: var(--font-title);
+  font-size: clamp(14px, 3vw, 22px);
+  color: #90EE90;
+  text-shadow: 3px 3px 0 #000;
+  letter-spacing: 2px;
+  padding: 12px 20px;
+  border-top:    4px solid rgba(255,255,255,0.4);
+  border-left:   4px solid rgba(255,255,255,0.4);
+  border-bottom: 4px solid rgba(0,0,0,0.4);
+  border-right:  4px solid rgba(0,0,0,0.4);
+  width: fit-content;
+  animation: bounceIn 0.7s ease both;
+  animation-play-state: paused;
+}
+.feedback.visible .feedback__title { animation-play-state: running; }
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  max-width: 560px;
+  position: relative;
+  z-index: 3;
+  animation: slideLeft 0.8s ease 0.2s both;
+  animation-play-state: paused;
+}
+.feedback.visible .form { animation-play-state: running; }
+
+.form label { width: 100%; }
+
+.form__input {
+  width: 100%;
+  font-family: var(--font-mc);
+  font-size: 18px;
+  background: #000;
+  border: 3px solid #555;
+  border-right-color:  #333;
+  border-bottom-color: #333;
+  color: #fff;
+  padding: 12px 16px;
+  outline: none;
+  caret-color: #7FFF00;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 0 #000;
+  resize: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form__input:focus {
+  border-color: #7FFF00;
+  box-shadow: 0 0 10px rgba(127,255,0,0.3);
+}
+.form__input::placeholder { color: #555; }
+
+.form__button {
+  font-family: var(--font-mc);
+  font-size: 20px;
+  color: #fff;
+  background: #5D8A3C;
+  border: none;
+  border-top:    2px solid #8DC26B;
+  border-left:   2px solid #8DC26B;
+  border-bottom: 4px solid #2D5A1C;
+  border-right:  4px solid #2D5A1C;
+  padding: 12px 32px;
+  cursor: pointer;
+  text-shadow: 1px 1px 0 #000;
+  letter-spacing: 2px;
+  transition: transform 0.1s, background 0.15s;
+}
+.form__button:hover { background: #6DA04A; }
+.form__button:active {
+  transform: scale(0.97);
+  border-bottom: 2px solid #2D5A1C;
+  border-right:  2px solid #2D5A1C;
+}
+
+/* ==============================
+   FOOTER
+   ============================== */
+footer {
+  background: #000;
+  border-top: 4px solid #333;
+  padding: 20px;
+  text-align: center;
+  font-family: var(--font-mc);
+  font-size: 16px;
+  color: #555;
+}

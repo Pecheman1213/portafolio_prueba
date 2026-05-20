@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <title>Portafolio - Eduardo Tapia</title>
+</head>
+<body>
+
+  <header class="header">
+    <nav class="header__nav main-nav">
+      <ul class="main-nav__list main-list">
+        <li class="main-list__item list-item"><a class="list-item__link" href="#home">INICIO</a></li>
+        <li class="main-list__item list-item"><a class="list-item__link" href="#about">Sobre mi</a></li>
+        <li class="main-list__item list-item"><a class="list-item__link" href="#skills">Mis Habilidades</a></li>
+        <li class="main-list__item list-item"><a class="list-item__link" href="#feedback">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <!-- ===== HOME — Plains Biome ===== -->
+    <section class="main__home home" id="home">
+
+      <!-- Pixel clouds -->
+      <div class="home-cloud">
+        <div class="home-cloud-row"><div class="home-cloud-cell" style="margin-left:16px"></div><div class="home-cloud-cell"></div><div class="home-cloud-cell"></div></div>
+        <div class="home-cloud-row"><div class="home-cloud-cell"></div><div class="home-cloud-cell"></div><div class="home-cloud-cell"></div><div class="home-cloud-cell"></div><div class="home-cloud-cell"></div></div>
+        <div class="home-cloud-row"><div class="home-cloud-cell" style="margin-left:16px"></div><div class="home-cloud-cell"></div><div class="home-cloud-cell"></div></div>
+      </div>
+      <div class="home-cloud">
+        <div class="home-cloud-row"><div class="home-cloud-cell" style="margin-left:16px"></div><div class="home-cloud-cell"></div><div class="home-cloud-cell"></div></div>
+        <div class="home-cloud-row"><div class="home-cloud-cell"></div><div class="home-cloud-cell"></div><div class="home-cloud-cell"></div><div class="home-cloud-cell"></div></div>
+        <div class="home-cloud-row"><div class="home-cloud-cell" style="margin-left:16px"></div><div class="home-cloud-cell"></div></div>
+      </div>
+
+      <!-- Floating blocks -->
+      <div class="home-block" style="background:#5B8A3C;top:20%;left:5%;animation-duration:4s;animation-delay:0s;"></div>
+      <div class="home-block" style="background:#6B3A2A;top:30%;right:8%;animation-duration:5s;animation-delay:1s;"></div>
+      <div class="home-block" style="background:#4479A1;top:60%;left:12%;animation-duration:6s;animation-delay:0.5s;"></div>
+      <div class="home-block" style="background:#B0B0B0;top:15%;right:20%;animation-duration:3.5s;animation-delay:2s;"></div>
+
+      <!-- Trees -->
+      <div class="home-trees">
+        <div class="home-tree"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+        <div class="home-tree"><div class="tree-top" style="width:56px;height:56px;"></div><div class="tree-trunk"></div></div>
+        <div class="home-tree"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+      </div>
+
+      <!-- Falling leaves -->
+      <span class="home-leaf" style="left:10%;animation-duration:6s;animation-delay:0s;">🍃</span>
+      <span class="home-leaf" style="left:30%;animation-duration:8s;animation-delay:2s;">🍂</span>
+      <span class="home-leaf" style="left:55%;animation-duration:5s;animation-delay:1s;">🍃</span>
+      <span class="home-leaf" style="left:75%;animation-duration:7s;animation-delay:3s;">🍂</span>
+      <span class="home-leaf" style="left:90%;animation-duration:6s;animation-delay:0.5s;">🌿</span>
+
+      <h1 class="home__title">Eduardo Tapia</h1>
+      <p class="home__subtitle">estudiante de python</p>
+    </section>
+
+    <!-- ===== ABOUT — Desert Biome ===== -->
+    <section class="main__about about" id="about">
+
+      <!-- Sand particles -->
+      <div class="about-sand" style="left:20%;animation-duration:4s;animation-delay:0s;top:-10px;"></div>
+      <div class="about-sand" style="left:45%;animation-duration:5s;animation-delay:1s;top:-10px;"></div>
+      <div class="about-sand" style="left:70%;animation-duration:3.5s;animation-delay:2s;top:-10px;"></div>
+      <div class="about-sand" style="left:85%;animation-duration:6s;animation-delay:0.5s;top:-10px;"></div>
+
+      <h2 class="about__title">Sobre mi</h2>
+      <div class="about__info info-block">
+        <p class="info-block__text">
+          soy un estudiante de python, me gusta mucho programar y aprender cosas nuevas,
+          tengo experiencia en desarrollo web y automatización de tareas, estoy buscando
+          oportunidades para crecer profesionalmente y contribuir con mis habilidades a
+          proyectos interesantes.
+        </p>
+        <img class="info-block__img" src="../static/img/profile.png" alt="me" width="250" height="250" />
+      </div>
+    </section>
+
+    <!-- ===== SKILLS — Tundra Biome ===== -->
+    <section class="main__skills skills" id="skills">
+
+      <!-- Snowflakes -->
+      <span class="skills-snow" style="left:8%; animation-duration:5s;animation-delay:0s;">❄</span>
+      <span class="skills-snow" style="left:22%;animation-duration:7s;animation-delay:1s;">❄</span>
+      <span class="skills-snow" style="left:40%;animation-duration:4s;animation-delay:2s;">❄</span>
+      <span class="skills-snow" style="left:58%;animation-duration:6s;animation-delay:0.5s;">❅</span>
+      <span class="skills-snow" style="left:72%;animation-duration:5.5s;animation-delay:1.5s;">❆</span>
+      <span class="skills-snow" style="left:88%;animation-duration:4.5s;animation-delay:3s;">❄</span>
+
+      <h2 class="skills__title">Mis Habilidades</h2>
+      <form action="/" method="POST">
+        <ul class="skills__list skills-list">
+          <li class="skills-list__skill skill">
+            <img class="skill__img" src="../static/img/python.png" alt="python" width="150" height="150" />
+            <span class="skill__info">Python</span>
+            <input class="skill__button" type="submit" name="button_python" value="SHOW PROJECT">
+          </li>
+          <li class="skills-list__skill skill">
+            <img class="skill__img" src="../static/img/discord.png" alt="discord" width="150" height="150" />
+            <span class="skill__info">Discord Bot</span>
+            <input class="skill__button" type="submit" name="button_discord" value="SHOW PROJECT">
+          </li>
+          <li class="skills-list__skill skill">
+            <img class="skill__img" src="../static/img/html.png" alt="html" width="150" height="150" />
+            <span class="skill__info">HTML / CSS</span>
+            <input class="skill__button" type="submit" name="button_html" value="SHOW PROJECT">
+          </li>
+          <li class="skills-list__skill skill">
+            <img class="skill__img" src="../static/img/db.webp" alt="SQL" width="150" height="150" />
+            <span class="skill__info">SQL / DB</span>
+            <input class="skill__button" type="submit" name="button_db" value="SHOW PROJECT">
+          </li>
+        </ul>
+      </form>
+
+      {% if button_python %}
+      <div class="skills__project project" id="project">
+        <img class="project__img" src="../static/img/python-project.png" alt="project" width="500">
+        <a class="project__link" href="">Abierto en GitHub</a>
+      </div>
+      {% endif %}
+    </section>
+
+    <!-- ===== FEEDBACK — Forest Night Biome ===== -->
+    <section class="main__feedback feedback" id="feedback">
+
+      <!-- Torches -->
+      <span class="feedback-torch">🔦</span>
+      <span class="feedback-torch">🔦</span>
+
+      <!-- Stars -->
+      <div class="feedback-star" style="top:8%; left:15%;animation-duration:2s;animation-delay:0s;"></div>
+      <div class="feedback-star" style="top:12%;left:40%;animation-duration:3s;animation-delay:0.5s;"></div>
+      <div class="feedback-star" style="top:5%; left:65%;animation-duration:2.5s;animation-delay:1s;"></div>
+      <div class="feedback-star" style="top:18%;left:80%;animation-duration:1.8s;animation-delay:0.2s;"></div>
+      <div class="feedback-star" style="top:22%;left:25%;animation-duration:2.2s;animation-delay:1.5s;"></div>
+      <div class="feedback-star" style="top:9%; left:90%;animation-duration:3.5s;animation-delay:0.8s;"></div>
+
+      <!-- Fireflies -->
+      <div class="feedback-firefly" style="top:40%;left:80%;animation-duration:4s;animation-delay:0s;"></div>
+      <div class="feedback-firefly" style="top:55%;left:88%;animation-duration:5s;animation-delay:1s;"></div>
+      <div class="feedback-firefly" style="top:65%;left:75%;animation-duration:3.5s;animation-delay:2s;"></div>
+
+      <h2 class="feedback__title">FEEDBACK</h2>
+      <form action="" method="POST" class="feedback__form form">
+        <label for="email">
+          <input type="email" class="form__input" name="email" id="email" placeholder="E-mail" required>
+        </label>
+        <label for="text">
+          <textarea name="text" class="form__input" id="text" cols="70" rows="6" required placeholder="Tu mensaje..."></textarea>
+        </label>
+        <button class="form__button" type="submit">📨 Enviar</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer></footer>
+
+  <script>
+    // Intersection Observer — añade .visible cuando la sección entra en pantalla
+    const sections = document.querySelectorAll('.about, .skills, .feedback');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+    sections.forEach(s => observer.observe(s));
+  </script>
+
+</body>
+</html>
